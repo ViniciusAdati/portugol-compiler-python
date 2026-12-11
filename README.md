@@ -1,34 +1,48 @@
-# portugol-compiler-python👋
+# Compilador de Visualg (Portugol) em Python
 
-Este é um projeto acadêmico da disciplina de Compiladores, desenvolvido com o objetivo de utilizar Python para compilar códigos escritos em Visualg (Portugol).
+Projeto acadêmico da disciplina de **Compiladores** (Engenharia da Computação, IFSP): um analisador e interpretador de códigos em **Visualg (Portugol)**, a linguagem usada para ensinar lógica de programação, feito em Python com interface gráfica.
 
-A proposta do projeto é oferecer uma ferramenta que facilite o uso da linguagem Visualg, amplamente empregada no ensino de lógica de programação, por meio da criação de um compilador simples e eficiente.
+![Interface do analisador](assets/image.png)
 
-## Tecnologias Usadas 💻
-Python: Linguagem de programação usada para implementar o compilador e a lógica do projeto.
-Visualg (Portugol): Linguagem de programação de ensino, muito utilizada para introdução à programação e à lógica de programação.
+## O que ele faz
 
-## Exemplo de uso 🔥
+Você digita o algoritmo em Visualg na janela e escolhe o que analisar. O programa valida a estrutura (`algoritmo`, `inicio`, `fimalgoritmo`), lê as declarações de variáveis, executa os comandos e mostra o resultado ou o erro encontrado.
 
-calgoritmo "soma_simples"  
+Construções suportadas, cada uma com seu botão:
 
-// Função : Soma dois números inteiros  
+| Botão | Construção |
+|---|---|
+| Operadores | declarações (`inteiro`, `real`, `caractere`, `logico`), atribuições, operações aritméticas, `escreva` e `leia` |
+| Se senão | `se ... entao ... senão ... fimse` |
+| caso de uso | `escolha ... caso ... outrocaso ... fimescolha` |
+| funcao | `funcao ... retorno ... fimfuncao` |
+| para_ate | laço `para ... fimpara` |
 
-// Autor : Você  
+## Exemplo
 
-// Data : Hoje  
+```
+algoritmo "soma_simples"
+// Função: soma dois números inteiros
+inteiro resultado
 
-// Seção de Declarações  
-
-inteiro resultado  
-
-
-funcao soma(a: inteiro, b: inteiro): inteiro  
-    retorno a + b  
+funcao soma(a: inteiro, b: inteiro): inteiro
+    retorno a + b
 fimfuncao
-inicio  
-    resultado = soma(7, 5)  
-    escreva("Resultado da soma: ", resultado)  
-    
-fimalgoritmo
 
+inicio
+    resultado = soma(7, 5)
+    escreva("Resultado da soma: ", resultado)
+fimalgoritmo
+```
+
+## Tecnologias
+
+Python · Tkinter (interface) · expressões regulares (`re`) para a análise léxica
+
+## Como rodar
+
+Precisa só do Python 3 (o Tkinter já vem junto):
+
+```bash
+python Segunda-versao-compiladores-visualg.py
+```
